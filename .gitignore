@@ -1,2 +1,32 @@
-/reproduced_results/
+# MATLAB editor and build files
 *.asv
+*.m~
+*.mex*
+*.slxc
+slprj/
+.matlab/
+
+# Manuscript sources and TeX build products
+autosam*.tex
+autosam*.pdf
+*-eps-converted-to.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Upstream OPSD downloads
+time_series_*.csv
+time_series*.zip
+time_series.xlsx
+time_series.sqlite
+opsd_hourly.csv
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

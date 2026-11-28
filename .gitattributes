@@ -1,0 +1,11 @@
+* text=auto
+*.m text eol=lf
+*.md text eol=lf
+*.cff text eol=lf
+*.tex text eol=lf
+# Preserve the archive checksum and the original vector exports across checkouts.
+*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.eps binary
+*.fig binary
+*.mat binary
+*.png binary

@@ -19,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Data notice
+
+The MIT License applies to the code. The processed market data and embedded
+source observations retain the terms of Open Power System Data and the
+ENTSO-E Transparency Platform. Source attribution and transformations are
+specified in README.md.

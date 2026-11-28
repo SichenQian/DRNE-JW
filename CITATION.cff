@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the paper and this software when using the numerical experiments."
+type: software
+title: "DRNE-JW: Simulation and verification code for DR-TSPD under joint exogenous and strategic ambiguity"
+version: "1.0"
+repository-code: "https://github.com/SichenQian/DRNE-JW"
+license: MIT
+authors:
+  - family-names: Qian
+    given-names: Sichen
+  - family-names: Liu
+    given-names: Hongzhe
+  - family-names: Chen
+    given-names: Jianing
+  - family-names: Yu
+    given-names: Wenwu
+  - family-names: Polycarpou
+    given-names: Marios M.
+keywords:
+  - distributionally robust games
+  - distributed Nash equilibrium seeking
+  - electricity markets
+  - MATLAB

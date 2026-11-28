@@ -1,205 +1,116 @@
-# Distributed Nash Equilibrium Seeking under Joint Exogenous and Strategic Wasserstein Ambiguity
+# DRNE-JW
 
-MATLAB implementations and numerical reproducibility package for the paper:
+Companion code for *Distributionally Robust Games with Joint Exogenous and Strategic Ambiguity: Distributed Nash Equilibrium Seeking*, by Sichen Qian, Hongzhe Liu, Jianing Chen, Wenwu Yu, and Marios M. Polycarpou. *Automatica* Regular Paper submission, 2026.
 
-**Distributed Nash Equilibrium Seeking under Joint Exogenous and Strategic Wasserstein Ambiguity**  
-Sichen Qian, Hongzhe Liu, and Wenwu Yu.
-
-**Paper status:** Prepared for submission to *Automatica*.
-
-## Numerical examples
-
-| Script | Example | Figures in the manuscript |
-| --- | --- | --- |
-| `example1_theory_verification.m` | Four-player edge-service game: distributed convergence, auxiliary errors, 100 feasible initializations, and the original-game Nash gap | Figs. 1-2 |
-| `example2_statistical_robustness.m` | Eight-player edge-service game: finite-sample coverage, held-out SNE gaps, and sensitivity to the two robustness radii | Figs. 3-4 |
-
-Both scripts are self-contained. Game parameters, communication graphs, samples,
-random seeds, solver settings, and local helper functions are defined in each
-script. The distributed dynamics in Example 1 seek the fixed-dual proxy Nash
-equilibrium. Reference equilibria of the original double-budget robust game are
-computed offline from the exact semidual formulation.
-
-Example 2 uses 5,000 Monte Carlo replications to calibrate each exogenous
-Wasserstein radius and 3,000 independent replications to validate joint coverage.
-For each sample size, 100 independent datasets are used to compute proxy
-equilibria, each evaluated with 20,000 held-out realizations. The calibrated
-radii describe empirical coverage of the known simulated uniform laws.
-
-## Requirements
-
-- MATLAB; tested with **R2024a**.
-- **Optimization Toolbox**, used for the offline equilibrium computations
-  (`fmincon` and, in Example 1, `lsqnonlin`).
-- **Parallel Computing Toolbox** is optional. Example 2 detects it automatically
-  and otherwise runs serially. A newly created pool uses at most 10 workers.
-
-No external input files or LaTeX installation are required. Random seeds are
-fixed; Example 2 uses local random streams for its statistical replications.
-
-## Usage
-
-Open either script in MATLAB and click **Run**, or execute the following commands
-from the folder containing the scripts:
-
-```matlab
-example1_theory_verification
-example2_statistical_robustness
-```
-
-The scripts can also be run from another folder using MATLAB's `run` function:
-
-```matlab
-run(fullfile('path', 'to', 'repository', 'example1_theory_verification.m'))
-run(fullfile('path', 'to', 'repository', 'example2_statistical_robustness.m'))
-```
-
-Each script creates its output folder relative to its own location. No output
-paths need to be edited:
+Five regional producers choose day-ahead offers under uncertain residual demand and rival execution. The joint ambiguity model gives exogenous and strategic deviations separate quadratic transport budgets. Section 6 tests the distributed projected dynamics, their equilibrium certificates, and out-of-period performance on European electricity-market data.
 
 ```text
-results/
-  example1/
-  example2/
+run_drtspd_simulations.m        Master script with local solvers and verification routines
+market_data_processed.csv      Five-region hourly input archive
+drtspd_results.mat             Reference draws, states, equilibria and certificates
+simulation_report.md           Table 1, full-precision checks and data audit
+table_ambiguity_comparison.tex  Table 2 in manuscript units
+figures/                       Nine EPS, editable FIG and 600 dpi PNG panels; three previews
+CITATION.cff                   Software citation metadata
+LICENSE                        Code license and upstream data notice
 ```
 
-Running a script again overwrites its corresponding output files. The examples
-save their results in separate folders. This repository includes the archived
-reference `results/`. Use the verification entry below to recompute in a
-separate `reproduced_results/` folder and retain that reference.
+## Reproduction
 
-## Outputs
+Use MATLAB R2024a with its JVM and Times New Roman (regular, italic and bold) for the publication exports. The numerical workflow uses base MATLAB. The reference platform is 64-bit Windows. The optional environment variable `DRTSPD_FONT_DIR` selects a font directory. Open MATLAB in the repository root and run one of the following.
 
-Each script exports standalone figures in `.fig`, `.png` (600 dpi), and `.eps`
-formats, and saves a MAT file containing the parameters and numerical results:
-
-- `results/example1/example1_results.mat`: private samples, analytical constants,
-  theorem checks, gains, proxy and reference equilibria, the distributed
-  trajectory, results from 100 initializations, and approximation bounds.
-- `results/example2/example2_results.mat`: calibration and coverage samples,
-  random seeds, held-out equilibrium gaps, reference equilibria, radius sweeps,
-  dependence diagnostics, and fixed-multiplier sensitivity results.
-
-Example 1 produces four figure stems; Example 2 produces seven. Figures are
-saved as separate panels for assembly in the manuscript.
-
-## Figure correspondence
-
-| Figure | Output folder | File stem | Content |
-| --- | --- | --- | --- |
-| Fig. 1(a) | `results/example1/` | `example1_fig1a` | Strategy convergence to the proxy equilibrium, with the original-game DRNE as a reference |
-| Fig. 1(b) | `results/example1/` | `example1_fig1b` | Strategy, consensus, and inner-response tracking errors |
-| Fig. 2(a) | `results/example1/` | `example1_fig1c` | Normalized composite errors over 100 feasible initializations |
-| Fig. 2(b) | `results/example1/` | `example1_fig1d` | Original-game eta-DRNE violation along the distributed trajectory |
-| Fig. 3(a) | `results/example2/` | `example2_fig3a` | Empirical Wasserstein distance and calibrated radius for player 5 |
-| Fig. 3(b) | `results/example2/` | `example2_fig3b` | Independently validated joint coverage with Wilson intervals |
-| Fig. 3(c) | `results/example2/` | `example2_fig3c` | Held-out SNE gap as the sample size increases |
-| Fig. 4(a) | `results/example2/` | `example2_fig4a` | Aggregate-service sensitivity to the strategic and exogenous radii |
-| Fig. 4(b) | `results/example2/` | `example2_fig4c` | Original-game eta-DRNE violation at the fixed-dual proxy equilibrium |
-
-The manuscript's Fig. 4(b) uses the file stem `example2_fig4c`. Two additional
-panels are exported by Example 2:
-
-- `example2_fig4b`: dependence sensitivity of the baseline proxy equilibrium
-  under fixed marginal distributions.
-- `example2_fig4d`: two-budget map of the original-game Nash gap at the fixed
-  proxy equilibrium.
-
-## Numerical checks
-
-The scripts check the applicable gain and time-scale inequalities, equilibrium
-residuals, and consistency of the reference computations. They stop with an
-error when a required check fails. Example 1 also checks convergence from the
-100 feasible initializations.
-
-The Example 1 gain selection uses the analytical strong-monotonicity lower
-bound of approximately 3.618. A sampled symmetric-Jacobian check is saved
-separately as supplementary numerical evidence. Time-dependent plots use the
-slow time `s = alpha*t`; the original time is retained in the MAT file.
-
-## Full-precision verification and fixed version
-
-The authoritative repository is
-[`SichenQian/DRNE-JW`](https://github.com/SichenQian/DRNE-JW). The annotated tag
-[`Automatica-reproducibility-v1`](https://github.com/SichenQian/DRNE-JW/releases/tag/Automatica-reproducibility-v1)
-fixes the source, reference results, and verification evidence:
-
-```sh
-git checkout Automatica-reproducibility-v1
-git rev-parse HEAD
-```
-
-From MATLAB in that checkout, run:
+**Full study** — regenerate Tables 1–2, Figs. 1–3, the MAT file and the verification report.
 
 ```matlab
-summary = verify_reproduction;
-figures = verify_figure_data;
+setenv('DRTSPD_MODE','full')
+run('run_drtspd_simulations.m')
 ```
 
-The entry runs both complete examples, captures a fresh log, and compares
-their numeric/logical MAT fields with the archived reference. Fresh outputs
-go to `reproduced_results/`, preserving `results/`. An alternative folder can
-be supplied to `verify_reproduction(outputFolder)`. The scripts also respect
-`DRNE_RESULTS_DIR` when set; verification restores its previous value on exit.
-Both primary scripts remain self-contained. The verification entry additionally
-uses `compare_numeric_records.m` and `write_full_precision.m`.
+**Redraw** — reconstruct the panels and tables from the stored scientific arrays and re-evaluate their checks.
 
-| Verification item | Published record in `verification/` |
-| --- | --- |
-| Actual command, MATLAB environment, completion | `reproduction_log.txt`, `verification_summary.json` |
-| Example 1 constants, chosen gains, thresholds and margins | `example1_certificate.txt`, `example1_theorem_audit.csv` |
-| Example 1 realized samples, complete main initial state and 100 additional seeds | `example1_initialization.json`, `example1_certificate.txt` |
-| Example 2 conditions for all nine sample sizes | `example2_certificate.txt`, `example2_theorem_audit.csv` |
-| Monte Carlo counts, independent seed families, coverage and intervals | `statistical_protocol.json` |
-| Fresh outputs versus archived numerical arrays | `reference_comparison.json` |
-| All 11 generated figure panels versus archived figures | `figure_reference_comparison.json` |
-| Manuscript parameters and all nine manuscript panels | `paper_correspondence.json`, `paper_correspondence.md` |
+```matlab
+setenv('DRTSPD_MODE','redraw')
+run('run_drtspd_simulations.m')
+setenv('DRTSPD_MODE','')
+```
 
-Certificates use 17 significant digits; full arrays remain in the MAT files.
-Any large arrays summarized in a readable certificate are explicitly marked.
-Example 1 records actual `ode15s` options, physical time, state order and the
-integrated initial state. Its private-sample seed is `260826` (`twister`), its
-main initial-state seed is `101`, and its additional seeds are `1001:1100`.
-The distributed flow seeks the fixed-dual proxy equilibrium. The offline
-semidual reference is checked by an original-game best-response residual.
+The script reports 61 numerical checks and 55 comparisons with printed manuscript values, including all 30 cells of Table 2. The default mode is `full`. Both commands write beside the script. To rebuild the processed CSV independently, place only the master script and the official `time_series_60min_singleindex.csv` in a fresh directory and run the full study there. An existing raw download can also be supplied through `DRTSPD_OPSD_RAW`. With neither the processed input nor a local raw table, the script downloads the versioned source and verifies its SHA-256.
 
-Example 2 records calibration and independent validation seeds separately
-from equilibrium-training and held-out evaluation seeds. Wilson intervals
-use `z = 1.96`. Serial and optional parallel computations use local random
-streams; actual worker counts are recorded. Worker counts and runtime are
-excluded from array comparisons, with all exclusions listed. Comparison
-tolerances and exact-equality results are both reported.
+## Data and preprocessing
 
-Success ends with `VERIFICATION_PASS`; failed conditions or reference
-comparisons terminate execution. `verification_manifest.json` records the
-inspected manuscript TEX/PDF and figure-source SHA-256 hashes and released
-code/evidence Git blob hashes. The manuscript itself is not an input dependency.
+The input is the **Open Power System Data (OPSD) Time Series, version 2020-10-06**, using ENTSO-E Transparency Platform load, wind and solar series for Germany, Austria, France, Belgium and the Netherlands, in that order. [OPSD data and documentation](https://doi.org/10.25832/time_series/2020-10-06) · [Hourly single-index CSV](https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv)
 
-### Interpretation of the certificates
+1. Retain UTC records from 2015 onward with a finite, positive day-ahead load forecast $F_{it}$ in all five regions. This gives 50,350 distinct hours. Two gaps account for 48 missing clock hours.
+2. The first 30,350 rows form the archive (2015-01-01 01:00 to 2018-06-19 14:00 UTC). The final 20,000 form the chronological holdout (2018-06-19 15:00 to 2020-09-30 22:00 UTC).
+3. For region $i$ and UTC hour of day $h$, let $G_{ih}$ be the archive mean of actual wind plus solar generation over records with both values finite and nonnegative. Wind is total wind for DE, BE and NL and onshore wind for AT and FR. The descriptive 90th percentile of the renewable-to-load ratio also requires finite, positive actual load. Forecast completeness determines the retained rows; renewable completeness determines the climatology fit.
 
-Analytical monotonicity and gain inequalities support the specified proxy-game
-instance. Sampled Jacobian eigenvalues provide supplementary checks. Empirical
-Wasserstein-radius calibration uses the known generating uniform law; measured
-coverage and Wilson intervals are Monte Carlo evidence, not a substitute for
-the theoretical finite-sample assumptions. Strategic-radius sweep points below
-the coverage threshold are sensitivity experiments.
+With $C_i$ in MW and $h(t)$ in UTC, the normalized residual-demand covariate is
 
-The original robust-game gap at the fixed proxy generally remains positive.
-The record retains the certified approximation bound and its ratio to the
-measured gap, including when the bound is too conservative to be informative.
-The unit-prefactor theoretical slope reference in Fig. 2(a) is distinguished
-from the rigorous envelope with prefactor `c1`. Figure-data comparisons are
-independent of fonts, colors and export metadata.
+$$
+\xi_{it}=0.62+0.88\,\frac{F_{it}-G_{i,h(t)}}{C_i}.
+$$
 
-## Citation
+| Quantity | DE | AT | FR | BE | NL |
+|---|---:|---:|---:|---:|---:|
+| $C_i$ (MW) | 80,000 | 13,000 | 100,000 | 15,000 | 24,000 |
+| Model lower support $L_i$ | 0.46 | 0.60 | 0.61 | 0.69 | 0.50 |
+| Model upper support $U_i$ | 1.40 | 1.42 | 1.50 | 1.42 | 1.43 |
+| Two-hop rival $f(i)$ | AT | DE | BE | NL | FR |
+| One-hop rival $n(i)$ | FR | BE | DE | AT | DE |
 
-If you use this code in your research, please cite the accompanying paper:
+All observed covariates lie strictly inside the listed intervals. The one-dimensional DKW radius is $(U_i-L_i)[\log(2/0.01)/(2K)]^{1/4}$. Each region is sampled with replacement from its own archive marginal. The joint confidence guarantee of 0.95 concerns these archive draws. The chronological holdout measures transfer to later market conditions.
+
+## Conditional strategic kernel
+
+Only the coordinates $(f(i),n(i))$ move. Let $y=(x_{f(i)},x_{n(i)})$, let $\Pi$ clip each component to $[0.30,0.65]$, and let $E_i(v)$ insert $v$ at these two positions of $x_{-i}$. The basis directions are $b_1=(0.8,0.6)$ and $b_2=(0.6,-0.8)$. Let $m_i$ be the archive median of $\xi_i$, and set
+
+$$
+q_i(z)=0.2+0.6\,\mathbf{1}_{\{z\ge m_i\}},\qquad
+\pi=0.8,\qquad d=\frac{0.09}{1.05\sqrt{\pi}}.
+$$
+
+Conditional on the offer profile and $z$, the implementation uses the following five-atom law, with coincident projected atoms counted with their combined mass.
+
+$$
+\begin{aligned}
+\mathbb K_i^\star(\mathrm dy_{-i}\mid x_{-i},z)
+={}&(1-\pi)\,\delta_{x_{-i}}(\mathrm dy_{-i})\\
+&+\frac{\pi}{2}\sum_{j=1}^2\left[
+q_i(z)\,\delta_{E_i(\Pi(y+d b_j))}(\mathrm dy_{-i})
++(1-q_i(z))\,\delta_{E_i(\Pi(y-d b_j))}(\mathrm dy_{-i})
+\right].
+\end{aligned}
+$$
+
+Projection bounds every active displacement by $d$. At the midpoint of the offer box every signed atom fits, so the uniform RMS bound is attained: $\rho_i^\star=\sqrt{\pi}\,d=0.0857142857$. For Fig. 3(b), `stochastic` integrates the atoms analytically because the cost is affine in rival offers conditional on $z$. It computes each player's constrained best response and takes the largest improvement. The archive medians and the posted dual anchors are fixed before drawing any private sample.
+
+## Solvers and verification map
+
+Offers lie in $[0.30,0.65]$. The curvature vector is $(2.0,2.1,2.0,2.1,2.0)$, the price vector is $(0.92,1.00,0.96,1.04,0.94)$, and $(e,r,c,h)=(0.50,0.08,0.12,0.018)$. The multiplier floor is $(0.92,0.36)$. The baseline uses $K=(20,50,120,300,800)$, the $K_{2,3}$ graph, $(\varepsilon,\rho)=(0.16,0.09)$ and $\nu=\mu_z=0.65$. All random draws use `rng(20261124,'twister')`. The 80 independent Monte Carlo replications use nested prefixes at $K=10,30,100,300,1000,3000,10000$. Sample indices are saved in `baseIndex`, `scaling.index` and `mc.index`.
+
+| Manuscript | Local routines in `run_drtspd_simulations.m` | Output or verification |
+|---|---|---|
+| Table 1 | `settings`, `monotonicity`, `gains`, `assumptionAudit` | `simulation_report.md`. Baseline $\underline\mu_F=1.215507564$, reported conservatively as $1.215$ |
+| Table 2 | `ambiguityStudy`, `ambiguityTable` | `table_ambiguity_comparison.tex`. Offer differences at each model's equilibrium; cost increments at the common SAA profile |
+| Fig. 1(a), (b) | `dynamicsStudy`, `integrateStiff` | `fig1a_offers`, `fig1b_errors`. Maximum regional equilibrium displacement $3.37742\times10^{-4}$ p.u. |
+| Fig. 1(c) | `scalingStudy`, `projectedRHS` | `fig1c_scaling`. Euclidean-to-weighted error ratio 253.13 at $K=5000$ |
+| Fig. 2(a) | `certificateStudy`, `certificates`, `robustGap` | `fig2a_certificates`. Original-game gap $1.43119\times10^{-7}$ at $\nu=0.65$ |
+| Fig. 2(b), (c) | `ambiguityStudy`, `equilibrium`, `robustGap` | `fig2b_response`, `fig2c_exploitability`. One budget at a time, from 0.6 to 1.4 times baseline |
+| Fig. 3(a) | `statisticalStudy`, `wasserstein`, `wilson` | `fig3a_coverage`. Per-replication joint statistic $\max_i W_{2,i}/\varepsilon_i$ |
+| Fig. 3(b) | `statisticalStudy`, `stochastic` | `fig3b_holdout`. Fixed $\nu=1$; median holdout gap $2.489\times10^{-4}$ to $1.744\times10^{-4}$ |
+| Fig. 3(c) | `statisticalStudy`, `populationLimits` | `fig3c_limits`. $\nu_K=10/K$; fixed $\rho$ and shrinking $\rho(10/K)^{1/4}$; limit separation $0.0139624$ p.u. |
+
+The vectorized local saddle solve stops at a projected dual residual of $1.3\times10^{-12}$. The equilibrium fixed-point tolerance is $2\times10^{-12}$, the unilateral root tolerance is $2\times10^{-13}$, and the allowed global primal–dual width is $1.5\times10^{-8}$. The full projected ODE retains all 25 estimates, 10 multipliers and $5\sum_i K_i$ sample coordinates. The two-stage L-stable SDIRK method uses a baseline logarithmic mesh of 0.030, a half-mesh cross-check and a slow-stage tolerance of $3\times10^{-12}$. The independent short-window `ode45` check uses relative/absolute tolerances $2\times10^{-8}/2\times10^{-11}$; the scaling experiment uses $2\times10^{-5}/2\times10^{-8}$.
+
+## License and citation
+
+The code is distributed under the [MIT License](LICENSE). The processed CSV and source-derived observations retain their upstream data terms. Credit Open Power System Data (2020), *Data Package Time Series*, version 2020-10-06, and the ENTSO-E Transparency Platform. The transformation from the source series is described above. [OPSD attribution](https://data.open-power-system-data.org/time_series/2020-10-06) · [ENTSO-E data reuse](https://transparency.entsoe.eu/content/static_content/download?path=%2FStatic+content%2Fterms+and+conditions%2F220218_List_of_Data_available_for_reuse.pdf)
 
 ```bibtex
-@unpublished{qian_joint_wasserstein_games,
-  author = {Qian, Sichen and Liu, Hongzhe and Yu, Wenwu},
-  title  = {Distributed Nash Equilibrium Seeking under Joint Exogenous and Strategic {Wasserstein} Ambiguity},
+@unpublished{Qian2026DRNE,
+  author = {Qian, Sichen and Liu, Hongzhe and Chen, Jianing and Yu, Wenwu and Polycarpou, Marios M.},
+  title  = {Distributionally Robust Games with Joint Exogenous and Strategic Ambiguity: Distributed Nash Equilibrium Seeking},
   year   = {2026},
-  note   = {Prepared for submission to Automatica}
+  note   = {Automatica Regular Paper submission}
 }
 ```
